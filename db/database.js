@@ -2,7 +2,12 @@ const Database = require('better-sqlite3');
 const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 
-const db = new Database(path.join(__dirname, 'vulnlab.db'));
+//using an isolated in-memory database during testing
+const isTest = process.env.NODE_ENV === 'test';
+
+const db = new Database(
+  isTest?':memory:':path.join(__dirname, 'vulnlab.db')
+);
 
 db.exec(
   "CREATE TABLE IF NOT EXISTS users (" +
