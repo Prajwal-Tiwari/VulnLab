@@ -24,6 +24,9 @@ pipeline {
             steps {
                 echo 'Checking out source code...'
                 checkout scm
+
+                echo 'Current Git commit:'
+                bat 'git rev-parse --short HEAD'
             }
         }
 
