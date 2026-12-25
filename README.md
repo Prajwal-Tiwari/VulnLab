@@ -143,10 +143,10 @@ Make sure Docker Desktop is running first.
 git clone https://github.com/Prajwal-Tiwari/VulnLab.git
 cd VulnLab
 docker build -t vulnlab .
-docker run -p 3000:3000 vulnlab
+docker run --rm -p 127.0.0.1:3000:3000 vulnlab
 ```
 
-Then open `http://localhost:3000` in your browser.
+Then open `http://127.0.0.1:3000` in your browser.
 
 ---
 
@@ -187,6 +187,95 @@ The database is pre-seeded with two users:
 
 ---
 
+## Continuous Integration
+
+VulnLab uses Jenkins to automatically verify application behaviour
+and build versioned Docker images whenever changes are detected
+in the configured GitHub branch.
+
+The pipeline runs on a local Windows agent, keeping the lab
+independent of external deployment infrastructure.
+
+### Pipeline Architecture
+
+```mermaid
+flowchart TD
+    A[GitHub Repository] --> B[Jenkins SCM Polling]
+    B --> C[Checkout Source Code]
+    C --> D[Verify Environment]
+    D --> E[Install Dependencies]
+    E --> F[Run Integration Tests]
+    F --> G{Tests Passed?}
+    G -->|Yes| H[Build Docker Image]
+    G -->|No| I[Stop Pipeline]
+    H --> J[Store Image Locally]
+```
+
+### Automated Testing
+
+The project includes 11 integration tests written using Jest
+and Supertest, covering:
+
+- User registration and duplicate username handling
+- Authentication and invalid login attempts
+- Authenticated and unauthenticated profile requests
+- Session persistence and invalidation
+- Logout behaviour and page availability
+
+Tests use an isolated in-memory SQLite database to prevent
+changes to development data.
+
+### Running Tests Locally
+
+With Node.js 24 LTS installed, run:
+
+```bash
+npm ci
+npm test
+```
+
+### Jenkins Setup
+
+**Prerequisites**
+
+- Jenkins LTS and Java 21
+- Git, Node.js 24 LTS and npm
+- Docker Desktop
+- Jenkins Pipeline and Git plugins
+
+**Configuration**
+
+1. Configure a Windows agent with the label `windows-docker`.
+2. Create a Jenkins Pipeline job.
+3. Select `Pipeline script from SCM` and configure Git.
+4. Enter the repository URL and select the target branch.
+5. Set the script path to `Jenkinsfile`.
+6. Run the first build manually.
+
+Jenkins checks for repository changes approximately every
+five minutes through SCM polling.
+
+### Build Behaviour
+
+- Dependencies are installed using `npm ci`.
+- Integration tests run before the Docker build.
+- A failed test prevents subsequent Docker image creation.
+- Successful builds produce locally versioned images
+  using the `vulnlab:ci-<build-number>` naming convention.
+- Concurrent builds are disabled with a 30-minute
+  pipeline execution timeout.
+
+Build results and failure details are available through
+the Jenkins Console Output.
+
+### Pipeline Execution
+
+![Successful Jenkins pipeline](docs/images/jenkins-pipeline.png)
+
+![Integration test results](docs/images/jenkins-tests.png)
+
+---
+
 ## Project Structure
 ```
 vulnlab/
@@ -204,13 +293,19 @@ vulnlab/
 │   ├── settings.html
 │   ├── learn.html
 │   └── style.css
+├── tests/
+│   └── auth.test.js
+├── docs/
+│   └── images/
 ├── app.js
+├── Jenkinsfile
 ├── Dockerfile
+├── package.json
+├── package-lock.json
 ├── CHANGELOG.md
 └── README.md
-```
 
----
+```
 
 ## Tech Stack
 
@@ -221,6 +316,9 @@ vulnlab/
 | Authentication | express-session |
 | Frontend | Plain HTML + Fetch API |
 | Container | Docker |
+| Testing | Jest + Supertest |
+| Continuous Integration | Jenkins |
+| Source Control | Git + GitHub |
 
 ---
 
