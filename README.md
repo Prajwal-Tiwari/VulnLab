@@ -272,8 +272,6 @@ the Jenkins Console Output.
 
 ![Successful Jenkins pipeline](docs/images/jenkins-pipeline.png)
 
-![Integration test results](docs/images/jenkins-tests.png)
-
 ---
 
 ## Project Structure
