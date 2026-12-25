@@ -1,3 +1,50 @@
-node_modules
-npm-debug.log
-db/vulnlab.db
+# Local dependencies
+node_modules/
+**/node_modules/
+
+# Git metadata
+.git/
+.gitignore
+.github/
+
+# Environment variables and credentials
+.env
+.env.*
+**/.env
+**/.env.*
+.npmrc
+**/.npmrc
+**/*.pem
+**/*.key
+
+# SQLite databases and temporary files
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+
+# Automated tests and reports
+tests/
+coverage/
+test-results/
+reports/
+**/*.test.js
+**/*.spec.js
+junit.xml
+
+# Logs
+**/*.log
+npm-debug.log*
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Documentation and CI configuration
+README.md
+CHANGELOG.md
+Jenkinsfile

@@ -35,6 +35,10 @@ app.get('/', (req,res) => {
 })
 
 //Start server
-app.listen(PORT, () => {
+if (require.main === module){
+  app.listen(PORT, () => {
   console.log(`Vulnlab running at http://localhost:${PORT}`);
 })
+}
+
+module.exports = app;
