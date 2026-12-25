@@ -67,9 +67,9 @@ You can switch difficulty levels anytime from the Settings page inside the app.
 
 ## Prerequisites
 
-### Node.js (Required)
+### Node.js (Required for Node.js setup)
 
-VulnLab runs on Node.js. Install it before anything else.
+Install Node.js if you plan to run VulnLab directly from source.
 
 1. Go to https://nodejs.org
 2. Download the LTS version
@@ -83,13 +83,13 @@ npm -v
 
 You should see version numbers. If you see `npm is not recognized`, Node.js was either not installed correctly or not added to PATH. Reinstall and check that option. Always open a fresh terminal after installing — old terminals will not pick up the new installation.
 
-### Git (Required)
+### Git (Required for cloning the repository)
 
 1. Go to https://git-scm.com/downloads
 2. Download and install for your OS
 3. Verify: `git --version`
 
-### Docker (Optional)
+### Docker (Required for containerized setup)
 
 Only needed if you want to run VulnLab inside a container.
 
@@ -136,9 +136,23 @@ npm run dev
 
 Then open `http://localhost:3000` in your browser.
 
-**Option 2 — Docker**
+### Option 2 — Docker Hub (Recommended)
 
-Make sure Docker Desktop is running first.
+The quickest way to run VulnLab locally. Only Docker is required.
+
+```bash
+docker pull heckor/vulnlab:latest
+docker run --rm -p 127.0.0.1:3000:3000 heckor/vulnlab:latest
+```
+
+Open http://127.0.0.1:3000 in your browser.
+
+Press `Ctrl+C` to stop the container.
+
+### Option 3 — Build Docker Image from Source
+
+Use this option if you want to modify the application or build your own image.
+
 ```bash
 git clone https://github.com/Prajwal-Tiwari/VulnLab.git
 cd VulnLab
@@ -146,8 +160,7 @@ docker build -t vulnlab .
 docker run --rm -p 127.0.0.1:3000:3000 vulnlab
 ```
 
-Then open `http://127.0.0.1:3000` in your browser.
-
+Open http://127.0.0.1:3000 in your browser.
 ---
 
 ## Test Accounts
